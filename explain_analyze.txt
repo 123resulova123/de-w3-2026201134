@@ -2,7 +2,7 @@ SORGU: b_top3
 
 === INDEKSDEN EVVEL ===
 ╭─ Summary ───────────╮
-│ Total Time: 0.0440s │
+│ Total Time: 0.0231s │
 ╰─────────────────────╯
 ╭─ Projection ───────────────────────────────────────────────────────────╮
 │ Projections:                                                           │
@@ -33,7 +33,7 @@ SORGU: b_top3
 ╭─ Window ───────────────────────────┴───────────────────────────────────╮
 │ Projections:                                                           │
 │ rank() OVER (PARTITION BY month ORDER BY count_star() DESC NULLS LAST) │
-│ 3,300 rows                                                     250.0ms │
+│ 3,300 rows                                                     110.0ms │
 ╰────────────────────────────────────┬───────────────────────────────────╯
 ╭─ Projection ───────────────────────┴───────────────────────────────────╮
 │ Projections:                                                           │
@@ -80,7 +80,7 @@ SORGU: b_top3
 
 === INDEKSDEN SONRA ===
 ╭─ Summary ───────────╮
-│ Total Time: 0.0989s │
+│ Total Time: 0.0115s │
 ╰─────────────────────╯
 ╭─ Projection ───────────────────────────────────────────────────────────╮
 │ Projections:                                                           │
@@ -111,7 +111,7 @@ SORGU: b_top3
 ╭─ Window ───────────────────────────┴───────────────────────────────────╮
 │ Projections:                                                           │
 │ rank() OVER (PARTITION BY month ORDER BY count_star() DESC NULLS LAST) │
-│ 3,300 rows                                                     640.0ms │
+│ 3,300 rows                                                      30.0ms │
 ╰────────────────────────────────────┬───────────────────────────────────╯
 ╭─ Projection ───────────────────────┴───────────────────────────────────╮
 │ Projections:                                                           │

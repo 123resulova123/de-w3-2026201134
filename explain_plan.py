@@ -1,4 +1,4 @@
-# (f) En yavas sorgunu tapir, indeksden evvel ve sonra EXPLAIN ANALYZE gosterir
+﻿# (f) En yavas sorgunu tapir, indeksden evvel ve sonra EXPLAIN ANALYZE gosterir
 import time
 
 from sqlalchemy import text
@@ -23,7 +23,7 @@ def plan(conn, sql):
 
 
 with engine.begin() as conn:
-    conn.execute(text("DROP INDEX IF EXISTS idx_fact_member"))
+    conn.execute(text("DROP INDEX IF EXISTS idx_fact_workout"))
 
 with engine.connect() as conn:
     timings = {n: measure(conn, sql) for n, sql in queries.items()}
@@ -32,7 +32,7 @@ with engine.connect() as conn:
     before = timings[slowest]
 
 with engine.begin() as conn:
-    conn.execute(text("CREATE INDEX idx_fact_member ON fact_visit (member_key)"))
+    conn.execute(text("CREATE INDEX idx_fact_workout ON fact_visit (workout_key)"))
 
 with engine.connect() as conn:
     after = measure(conn, queries[slowest])
